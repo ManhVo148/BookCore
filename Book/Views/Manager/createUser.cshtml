@@ -1,0 +1,84 @@
+﻿@model User
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>createUser</h1>
+
+<h4>User</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="createUser">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="userName" class="control-label"></label>
+                <input asp-for="userName" class="form-control" required/>
+                <span asp-validation-for="userName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="userMail" class="control-label"></label>
+                <input asp-for="userMail" class="form-control" required/>
+                <span asp-validation-for="userMail" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="phone" class="control-label"></label>
+                <input asp-for="phone" class="form-control" required />
+                <span asp-validation-for="phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="address" class="control-label"></label>
+                <input asp-for="address" class="form-control" required />
+                <span asp-validation-for="address" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="password" class="control-label"></label>
+                <input asp-for="password" class="form-control" required type="password"/>
+                <span asp-validation-for="password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="balance" class="control-label"></label>
+                <input asp-for="balance" class="form-control" required min="0" />
+                <span asp-validation-for="balance" class="text-danger"></span>
+            </div>
+            @inject IHttpContextAccessor HttpContextAccessor
+            @{
+                var role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+            }
+
+            @if (role == "Admin")
+            {
+                <div class="form-group">
+                    <label asp-for="roleID">Quyền hạn</label>
+                    <select asp-for="roleID" required asp-items="@(new SelectList(ViewBag.listRole, "roleID", "roleName"))">
+                        <option value="">Chọn quyền hạn</option>
+                    </select>
+                </div>
+            }
+            else
+            {
+                <div class="form-group">
+                    <label asp-for="roleID">Quyền hạn</label>
+                    <select asp-for="roleID" required asp-items="@(new SelectList(ViewBag.listRoleMU, "roleID", "roleName"))">
+                        <option value="">Chọn quyền hạn</option>
+                    </select>
+                </div>
+            }
+           
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

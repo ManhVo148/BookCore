@@ -1,0 +1,27 @@
+﻿@model Category
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Thêm thể loại mới</h2>
+
+<form asp-action="createCategory" asp-controller="Manager" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger">
+    </div>
+        
+   
+    <div class="form-group">
+        <label asp-for="categoryName" class="control-label"></label>
+        <input asp-for="categoryName" class="form-control" required/>
+        <span asp-validation-for="categoryName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Tạo mới</button>
+</form>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

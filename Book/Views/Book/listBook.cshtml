@@ -1,0 +1,75 @@
+﻿@model PaginatedList<Book>
+@{
+ 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>List of Books</h2>
+<div class="text-danger">
+    @TempData["errorbuyBook"]
+    @TempData["errorprice"]
+    @TempData["errorlogindetailbook"]  
+</div>
+<table>
+    <thead>
+        <tr>
+            <a asp-controller="Book" asp-action="listBook" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">Sắp xếp theo tên</a>
+            <a asp-controller="Book" asp-action="listBook" asp-route-sortOrder="@ViewData["DateSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">Sắp xếp theo tác giả</a>
+            <th>Tiêu đề</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Hình ảnh</th>
+            <th>Giá tiền</th>
+         
+         
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.bookTitle</td>
+                <td>@book.bookAuthor</td>
+                <td>@book.Category.categoryName</td>
+               
+               
+                <td> <img src="~/@book.image" width="150px"; height="150px"/></td>
+    
+                    @if(@book.price == 0)
+                    {
+                    <td>Free</td>
+                    }else{
+                    <td>@book.price.ToString("#,##0 VND")</td>
+                <td> <a asp-controller="Book" asp-action="buyBook" asp-route-id="@book.bookID">Mua sách</a></td>
+                }
+     
+                <td>
+                    
+                   
+                    <a asp-controller="Book" asp-action="detailBook" asp-route-id="@book.bookID">Đọc</a>
+                    </td>
+ 
+            </tr>
+        }
+    </tbody>
+</table>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<a asp-action="listBook" asp-controller="Book"
+   asp-route-sortOrder="@ViewData["CurrentSort"]"
+   asp-route-pageNumber="@(Model.PageIndex - 1)"
+   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+   class="btn btn-default @prevDisabled">
+    Previous
+</a>
+<a asp-action="listBook" asp-controller="Book"
+   asp-route-sortOrder="@ViewData["CurrentSort"]"
+   asp-route-pageNumber="@(Model.PageIndex + 1)"
+   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+   class="btn btn-default @nextDisabled">
+    Next
+</a>

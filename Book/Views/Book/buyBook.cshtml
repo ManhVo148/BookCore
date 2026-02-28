@@ -1,0 +1,64 @@
+﻿
+@{
+    ViewData["Title"] = "buyBook";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-danger">@TempData["errorBuy"]</div>
+<div class="text-danger">@TempData["successBuy"]</div>
+<div class="text-danger">@TempData["infobuyBook"]</div>
+@* 
+<div>
+    <h4>Book</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.bookTitle)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.bookTitle)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.bookAuthor)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.bookAuthor)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.content)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.content)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.image)
+        </dt>
+        <dd class="col-sm-10">
+            <img src="~/@Html.DisplayFor(model => model.image)" />
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.price)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.price)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.createDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.createDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Category)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Category.categoryName)
+        </dd>
+    </dl>
+</div> *@
+    <form asp-action="checkout" asp-controller="Book" method="post">
+        <button type="submit" class="btn btn-primary">Xác nhận</button>
+    </form>
+
+    <a asp-action="listBook" asp-controller="Book">Hủy</a>
+

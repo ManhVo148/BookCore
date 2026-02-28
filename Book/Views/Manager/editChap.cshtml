@@ -1,0 +1,49 @@
+﻿@model Chapters
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>editChap</h1>
+
+<h4>Chapters</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="editChap">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="chapterID" />
+            <div class="form-group">
+                <label asp-for="chap" class="control-label"></label>
+                <input asp-for="chap" class="form-control" />
+                <span asp-validation-for="chap" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="title" class="control-label"></label>
+                <input asp-for="title" class="form-control" />
+                <span asp-validation-for="title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="content" class="control-label"></label>
+                <input asp-for="content" class="form-control" />
+                <span asp-validation-for="content" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="bookID" class="control-label"></label>
+                <input asp-for="bookID" class="form-control" readonly></input>
+                <span asp-validation-for="bookID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

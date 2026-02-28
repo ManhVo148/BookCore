@@ -1,0 +1,20 @@
+﻿@model BookChapModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@Model.Book.bookTitle</h2>
+<h2>@Model.Book.bookAuthor</h2>
+<p>@Model.Book.description</p>
+<img src="~/@Model.Book.image" style="height:150px; width:150px"/>
+
+
+<h2>Chương:</h2>
+@foreach (var chap in Model.Chapters)
+{
+    <div class="comment">
+        <a asp-action="viewBook" asp-controller="Book" asp-route-id="@chap.chapterID"> @chap.chap @chap.title</a>
+    </div>
+}
+

@@ -1,0 +1,43 @@
+﻿@model ChapDetailModel
+@{
+    ViewData["Title"] = "createUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>@Model.chapters.chap @Model.chapters.title</h2>
+
+
+
+
+
+
+
+
+
+
+<h2>Comments:</h2>
+@foreach (var comment in Model.Comments)
+{
+    <div class="comment">
+        <p>@comment.Content</p>
+        <p><strong>Người dùng:</strong> @comment.userId</p>
+        <p><strong>Ngày bình luận:</strong> @comment.commentDate.ToString("dd/MM/yyyy")</p>
+    </div>
+}
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var Login = HttpContextAccessor.HttpContext.Session.GetString("LoginSuccess");
+}
+
+    <h2>Thêm bình luận mới:</h2>
+    <form method="post" asp-action="comment" asp-controller="Book">
+        @if(Login=="true"){
+        <label asp-for="Content">Nội dung bình luận:</label>
+        <input asp-for="Content" required />
+        <span asp-validation-for="Content" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary">Gửi</button>
+    }
+    else {
+        <a href="/Account/Login">Đăng nhập để bình luận</a>
+    }
+            
+    </form>

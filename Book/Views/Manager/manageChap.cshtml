@@ -1,0 +1,38 @@
+﻿@model List<Chapters>
+
+@{
+    ViewData["Title"] = "manageChap";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+ 
+
+<a href="/Manager/createChap">Thêm sách</a>
+<h2>thêm chương</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Chương</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var chapters in Model)
+        {
+            <tr>
+                <td>@chapters.chap</td>
+                <td>@chapters.title</td>
+                <td>@chapters.content</td>
+                <td>
+                    <a asp-controller="Manager" asp-action="editChap" asp-route-id="@chapters.chapterID">Sửa</a>
+                    <a asp-controller="Manager" asp-action="deleteChap" asp-route-id="@chapters.chapterID">Xóa</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

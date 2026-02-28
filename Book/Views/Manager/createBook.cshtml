@@ -1,0 +1,137 @@
+﻿@model BookModel
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<style>
+    h2 {
+        margin-bottom: 20px; 
+    }
+
+    .form-group {
+        margin-bottom: 20px;  
+    }
+
+    .form-label {
+        font-weight: bold; 
+        display: block; 
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .select-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        appearance: none; 
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8.822.676a1.193 1.193 0 00-1.639.006l-.788.789-.788-.79a1.193 1.193 0 00-1.645-.006 1.117 1.117 0 00-.006 1.605l1.713 1.714c.442.442 1.206.442 1.648 0l1.712-1.714a1.117 1.117 0 000-1.605z" clip-rule="evenodd"/></svg>'); /* Thêm biểu tượng mũi tên */
+        background-repeat: no-repeat;
+        background-position: right 10px top 50%;  
+        background-size: 16px; 
+    }
+
+    .text-danger {
+        color: red;
+        font-size: 12px; 
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 20px; 
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .btn-confirm {
+        float: left; 
+        margin-right: 10px;  
+        width:100%;
+    }
+
+    
+    .btn-cancel {
+        width: 100%;
+ 
+    }
+
+</style>
+
+<h2>Thêm sách</h2>
+
+<form action="/Manager/createBook" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+
+
+        <label asp-for="bookTitle">Tên tiêu đề</label>
+        <input asp-for="bookTitle" class="form-control" required />
+        <span asp-validation-for="bookTitle" class="text-danger"></span>
+
+    </div>
+    <div class="form-group">
+
+        <label asp-for="bookAuthor">Tên tác giả</label>
+        <input asp-for="bookAuthor" class="form-control" required />
+        <span asp-validation-for="bookAuthor" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+
+
+        <label asp-for="description">Mô tả</label>
+        <input asp-for="description" class="form-control" required />
+        <span asp-validation-for="description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+
+        <label asp-for="price">Giá tiền</label>
+        <input asp-for="price" class="form-control" required />
+        <span asp-validation-for="price" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+
+        <label asp-for="imageFile">Hình ảnh</label>
+        <input asp-for="imageFile" class="form-control" required />
+        <span asp-validation-for="imageFile" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+
+        <label class="form-label" asp-for="categoryID">Danh mục</label>
+        <select class="select-control" asp-for="categoryID" required asp-items="@(new SelectList(ViewBag.listCategory, "categoryID", "categoryName"))">
+            <option value="">Chọn danh mục</option>
+        </select>
+        <span asp-validation-for="categoryID" class="text-danger"></span>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary btn-confirm">Xác nhận</button>
+</form>
+<form asp-action="manageBook" asp-controller="Manager" method="get">
+<button type="submit" class="btn btn-primary btn-cancel">Hủy</button>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

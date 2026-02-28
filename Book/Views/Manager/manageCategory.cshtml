@@ -1,0 +1,33 @@
+﻿@model List<Category>
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>List of Cateogory</h2>
+
+<table>
+
+    <div class="text-danger">@TempData["cate"]</div>
+    <a href="/Manager/createCategory">Thêm thể loại</a>
+    <thead>
+        <tr>
+            <th>Thể loại</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cate in Model)
+        {
+            <tr>
+                <td>@cate.categoryName</td>
+            </tr>
+
+        <td>
+            <a href="/Manager/editCategory/@cate.categoryID">Sửa</a>
+        </td>
+        <td>
+            <a href="/Manager/deleteCategory/@cate.categoryID">Xóa</a>
+        </td>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,33 @@
+﻿@model List<Book>
+
+@{
+}
+<table>
+    <thead>
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Hình ảnh</th>
+            <th>Giá tiền</th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.bookTitle</td>
+                <td>@book.bookAuthor</td>
+                <td>@book.Category.categoryName</td>
+                <td> <img src="~/@book.image" width="150px" ; height="150px" /></td>          
+                <td>
+                    <a asp-controller="Book" asp-action="detailBook" asp-route-id="@book.bookID">Đọc</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

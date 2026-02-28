@@ -1,0 +1,165 @@
+﻿@model PaginatedList<User>
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        color: #333;
+    }
+
+    a.btn-add-book {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 5px;
+    }
+
+        a.btn-add-book:hover {
+            background-color: #45a049;
+        }
+
+    a.sort-link {
+        color: #333;
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+        a.sort-link:hover {
+            color: #555;
+        }
+
+    a.edit-link, a.delete-link {
+        color: #333;
+        text-decoration: none;
+        margin-right: 10px;
+        transition: color 0.3s ease;
+    }
+
+        a.edit-link:hover, a.delete-link:hover {
+            color: #f00;
+        }
+
+    .form-actions {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+        .form-actions p {
+            margin: 0;
+        }
+
+        .form-actions input[type="text"] {
+            padding: 10px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-actions input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #5D87FF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .form-actions input[type="submit"]:hover {
+                background-color: #0056b3;
+            }
+
+</style>
+
+<h2>Người dùng</h2>
+
+<div class="text-danger">@TempData["deleteUser"]</div>
+<div class="text-danger">@TempData["deletesuccessUser"]</div>
+<div class="text-danger">@TempData["errorviewEdit"]</div>
+<div class="text-danger">@TempData["errorviewdelete"]</div>
+<form asp-controller="Manager" asp-action="manageuser" method="get">
+    <div class="form-actions no-color">
+        <p>
+            <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" placeholder="Tìm kiếm" />
+            <input type="submit" value="Tìm kiếm" class="btn btn-default" />
+        </p>
+    </div>
+</form>
+<table>
+
+    <a href="/Manager/createUser">Thêm sách</a>
+    <thead>
+        <tr>
+            <th><a asp-controller="Manager" asp-action="manageUser" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">Họ tên <i class="fa fa-sort" aria-hidden="true"></i></a></th>
+            <th><a asp-controller="Manager" asp-action="manageUser" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">Email <i class="fa fa-sort" aria-hidden="true"></i></a></th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+            <th>Tiền</th>
+            <th>Mật khẩu</th>    
+            <th>Quyền hạn</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.userName</td>
+                <td>@user.userMail</td>
+                <td>@user.phone</td>
+                <td>@user.address</td>
+                <td>@user.balance.ToString("#,##0 VND")</td>
+                <td>@user.password</td>
+                <td>@user.Role.roleName</td>
+                <td>
+                    <a href="/Manager/editUser/@user.userID"><i class="fa fa-pencil" aria-hidden="true"></i> </a>
+                </td>
+                <td>
+                    <a href="/Manager/deleteUser/@user.userID"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<div style="text-align:center; margin-top:20px;">
+
+    <a asp-action="manageUser" asp-controller="Manager"
+       asp-route-sortOrder="@ViewData["CurrentSort"]"
+       asp-route-pageNumber="@(Model.PageIndex - 1)"
+       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+       class="btn btn-default @prevDisabled" style="color:white; background-color:#5D87FF;">
+        Trước
+    </a>
+    <span class="page-number">Trang @(Model.PageIndex) / @(Model.TotalPages)</span>
+    <a asp-action="manageUser" asp-controller="Manager"
+       asp-route-sortOrder="@ViewData["CurrentSort"]"
+       asp-route-pageNumber="@(Model.PageIndex + 1)"
+       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+       class="btn btn-default @nextDisabled" style="color:white; background-color:#5D87FF;">
+        Sau
+    </a>
+
+</div>
